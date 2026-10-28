@@ -22,7 +22,7 @@ TEST(ArrayDelete, NullsOutPointer) {
 
 TEST(ArrayDelete, HandlesNullptr) {
     int* arr = nullptr;
-    array_delete(arr);          // не должно упасть
+    array_delete(arr);
     EXPECT_EQ(arr, nullptr);
 }
 
@@ -141,10 +141,10 @@ TEST(ArrayResize, ExpandsCapacity) {
     int* arr = array_create(capacity);
     arr[0] = 1; arr[1] = 2; arr[2] = 3;
 
-    arr = array_resize(arr, size, capacity, 10);
+    array_resize(arr, size, capacity, 10);
 
     EXPECT_EQ(capacity, 10);
-    EXPECT_EQ(size, 3);            // size не меняется
+    EXPECT_EQ(size, 3);
     EXPECT_EQ(arr[0], 1);
     EXPECT_EQ(arr[1], 2);
     EXPECT_EQ(arr[2], 3);
@@ -157,7 +157,7 @@ TEST(ArrayResize, ResizeToSameSize) {
     int* arr = array_create(capacity);
     arr[0] = 10; arr[1] = 20; arr[2] = 30;
 
-    arr = array_resize(arr, size, capacity, 5);
+    array_resize(arr, size, capacity, 5);
 
     EXPECT_EQ(capacity, 5);
     EXPECT_EQ(size, 3);
@@ -172,7 +172,7 @@ TEST(ArrayResize, ResizeToZero) {
     std::size_t capacity = 5;
     int* arr = array_create(capacity);
 
-    arr = array_resize(arr, size, capacity, 0);
+    array_resize(arr, size, capacity, 0);
 
     EXPECT_EQ(capacity, 0);
     EXPECT_EQ(size, 0);
@@ -185,7 +185,7 @@ TEST(ArrayResize, ResizeToSizeEqualToSize) {
     int* arr = array_create(capacity);
     arr[0] = 1; arr[1] = 2; arr[2] = 3;
 
-    arr = array_resize(arr, size, capacity, 3);
+    array_resize(arr, size, capacity, 3);
 
     EXPECT_EQ(capacity, 3);
     EXPECT_EQ(size, 3);

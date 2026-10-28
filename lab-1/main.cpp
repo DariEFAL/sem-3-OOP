@@ -162,7 +162,7 @@ int main() {
             }
 
             try {
-                arr = array_resize(arr, size, capacity, static_cast<std::size_t>(cap));
+                array_resize(arr, size, capacity, static_cast<std::size_t>(cap));
             } catch (const std::exception& e) {
                 std::cout << "\033[31mОшибка resize: " << e.what() << "\033[0m\n";
                 break;
@@ -255,7 +255,5 @@ int main() {
             std::cout << "\033[31mНеверный ввод\033[0m\n";
             break;
         }
-
-    clear_input();
     }
 }

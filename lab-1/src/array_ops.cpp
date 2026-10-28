@@ -11,7 +11,7 @@ void array_delete(int*& arr) {
     arr = nullptr;
 }
 
-int* array_resize(int* arr, std::size_t size, std::size_t& capacity, std::size_t new_capacity) {
+void array_resize(int*& arr, std::size_t size, std::size_t& capacity, std::size_t new_capacity) {
     if (new_capacity < size) throw std::logic_error("new_capacity < size");
     
     int* new_arr = array_create(new_capacity);
@@ -22,7 +22,7 @@ int* array_resize(int* arr, std::size_t size, std::size_t& capacity, std::size_t
     capacity = new_capacity;
 
     array_delete(arr);
-    return new_arr;
+    arr = new_arr;
 }
 
 void array_insert(int* arr, std::size_t& size, std::size_t capacity, std::size_t pos, int value) {
@@ -39,7 +39,7 @@ void array_insert(int* arr, std::size_t& size, std::size_t capacity, std::size_t
 void array_remove(int* arr, std::size_t& size, std::size_t pos) {
     if (pos >= size) throw std::out_of_range("pos is out of range; valid range is [0, size]");
     
-    for (std::size_t i = pos; i < size; i++) {
+    for (std::size_t i = pos; i < size - 1; i++) {
         arr[i] = arr[i+1];
     }
     size--;
