@@ -1,24 +1,24 @@
 cmake_minimum_required(VERSION 3.16)
-project(lab-2 LANGUAGES CXX)
+project(lab-3 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# --- Библиотека с чистыми функциями ---
-add_library(bool_set_lib src/book.cpp)
-target_include_directories(bool_set_lib PUBLIC src)
+add_library(book_set_lib
+    src/book.cpp
+    src/book_set.cpp
+)
+target_include_directories(book_set_lib PUBLIC src)
 
 # Флаги компилятора для отладки
-target_compile_options(bool_set_lib PRIVATE
-    -Wall -Wextra -Wpedantic
+target_compile_options(book_set_lib PRIVATE
+    -Wall -Wextra -Wpedantic -Wconversion
 )
 
-# --- Основная программа ---
 add_executable(program main.cpp)
-target_link_libraries(program PRIVATE bool_set_lib)
+target_link_libraries(program PRIVATE book_set_lib)
 
-# --- Google Test ---
 include(FetchContent)
 
 FetchContent_Declare(googletest
@@ -34,7 +34,7 @@ add_executable(tests
     tests/tests.cpp
 )
 target_link_libraries(tests PRIVATE
-    bool_set_lib
+    book_set_lib
     GTest::gtest_main
 )
 

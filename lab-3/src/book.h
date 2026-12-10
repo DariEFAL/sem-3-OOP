@@ -7,7 +7,7 @@ class Book final {
 
 public:
     Book();
-    Book(const char* title, int year);
+    explicit Book(const char* title, int year);
     Book(const Book& other);
     Book(Book&& other) noexcept;
     Book& operator=(const Book& other);
