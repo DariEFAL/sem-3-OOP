@@ -106,12 +106,16 @@ void String::append(const String& other) {
 }
 
 String String::remove_char(char c) const {
-    String result;
-    for (std::size_t i = 0; i < size_; ++i) {
-        if (data_[i] != c) {
-            result.push_back(data_[i]);
+    String result(*this);
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < result.size_; ++read) {
+        if (result.data_[read] != c) {
+            result.data_[write] = result.data_[read];
+            ++write;
         }
     }
+    result.size_ = write;
+    result.data_[result.size_] = '\0';
     return result;
 }
 

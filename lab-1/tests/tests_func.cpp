@@ -64,5 +64,5 @@ TEST(ArrayReverse, ReversesEvenSizedArray) {
 
 TEST(ArrayReverse, HandlesEmptyArray) {
     int arr[] = {};
-    array_reverse(arr, 0);   // не должно упасть
+    array_reverse(arr, 0);
 }
