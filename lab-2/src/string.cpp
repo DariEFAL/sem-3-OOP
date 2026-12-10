@@ -36,7 +36,7 @@ String::String(String&& other) noexcept
 String& String::operator=(const String& other) {
     if (this != &other) {
         String temp(other);
-        swap(*this, temp);
+        swap(temp);
     }
     return *this;
 }
@@ -55,10 +55,10 @@ String::~String() {
     delete[] data_;
 }
 
-void swap(String& a, String& b) noexcept {
-    std::swap(a.data_, b.data_);
-    std::swap(a.size_, b.size_);
-    std::swap(a.capacity_, b.capacity_);
+void String::swap(String& other) noexcept {
+    std::swap(data_, other.data_);
+    std::swap(size_, other.size_);
+    std::swap(capacity_, other.capacity_);
 }
 
 void String::reserve(std::size_t new_capacity) {

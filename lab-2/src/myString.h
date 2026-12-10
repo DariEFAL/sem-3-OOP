@@ -30,5 +30,5 @@ public:
     std::size_t find(const String& substr) const noexcept;
     String remove_char(char c) const;
 
-    friend void swap(String& a, String& b) noexcept;
+    void swap(String& other) noexcept;
 };
