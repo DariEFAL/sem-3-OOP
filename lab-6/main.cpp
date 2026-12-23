@@ -1,5 +1,7 @@
 #include <iostream>
+#include <limits>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 #include "Criterion.hpp"
@@ -32,17 +34,20 @@ std::size_t choose_criterion_index(const std::vector<std::unique_ptr<ITicketCrit
     }
     std::cout << "Номер: ";
     std::size_t choice = 0;
-    std::cin >> choice;
-    if (choice == 0 || choice > criteria.size()) {
+
+    if (!(std::cin >> choice) || choice == 0 || choice > criteria.size()) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         throw std::out_of_range("Неверный номер критерия");
     }
+
     return choice - 1;
 }
 
-}
+}  // namespace
 
 int main() {
-    //Точка регистрации видов основной сущности (OCP)
+    // Точка регистрации видов основной сущности (OCP)
     TicketFactory factory;
     factory.register_type("economy", [](int id, int flight_id, std::string passenger) {
         return std::make_unique<EconomyTicket>(id, flight_id, std::move(passenger));
@@ -65,14 +70,15 @@ int main() {
     while (true) {
         std::cout << "\n=== АВИАЦИЯ: УПРАВЛЕНИЕ БИЛЕТАМИ (ВАРИАНТ 15) ===\n"
                   << "1. Показать все билеты\n"
-                  << "2. Создать новый билет\n"
-                  << "3. Изменить ФИО пассажира по ID билета\n"
-                  << "4. Удалить билет по ID\n"
-                  << "5. Выбрать билеты по критерию\n"
-                  << "6. Посчитать количество билетов по критерию\n"
-                  << "7. Посчитать общую выручку и среднюю цену\n"
-                  << "8. Вывести топ-N самых дорогих билетов\n"
-                  << "9. Удалить билеты по критерию\n"
+                  << "2. Найти билет по ID\n"
+                  << "3. Создать новый билет\n"
+                  << "4. Изменить ФИО пассажира по ID билета\n"
+                  << "5. Удалить билет по ID\n"
+                  << "6. Выбрать билеты по критерию\n"
+                  << "7. Посчитать количество билетов по критерию\n"
+                  << "8. Посчитать общую выручку и среднюю цену\n"
+                  << "9. Вывести топ-N самых дорогих билетов\n"
+                  << "10. Удалить билеты по критерию\n"
                   << "0. Выход\n"
                   << "Выбор: ";
 
@@ -85,6 +91,11 @@ int main() {
             if (action == 1) {
                 print_views(std::cout, queries.get_all());
             } else if (action == 2) {
+                std::cout << "Введите ID билета: ";
+                int id = 0;
+                std::cin >> id;
+                print_views(std::cout, {queries.find_by_id(id)});
+            } else if (action == 3) {
                 std::cout << "Доступные классы билетов: ";
                 for (const auto& t : factory.registered_types()) {
                     std::cout << t << ' ';
@@ -97,14 +108,14 @@ int main() {
                 std::cin >> type_key >> id >> flight_id >> passenger;
                 commands.create_ticket(type_key, id, flight_id, passenger);
                 std::cout << "Билет успешно создан.\n";
-            } else if (action == 3) {
+            } else if (action == 4) {
                 std::cout << "Введите ID билета и новую фамилию: ";
                 int id = 0;
                 std::string passenger;
                 std::cin >> id >> passenger;
                 commands.update_passenger(id, passenger);
                 std::cout << "Данные обновлены.\n";
-            } else if (action == 4) {
+            } else if (action == 5) {
                 std::cout << "Введите ID билета для удаления: ";
                 int id = 0;
                 std::cin >> id;
@@ -113,21 +124,21 @@ int main() {
                 } else {
                     std::cout << "Билет не найден.\n";
                 }
-            } else if (action == 5) {
-                std::size_t idx = choose_criterion_index(criteria);
-                print_views(std::cout, queries.select_by_criterion(*criteria[idx]));
             } else if (action == 6) {
                 std::size_t idx = choose_criterion_index(criteria);
-                std::cout << "Найдено записей: " << queries.count_by_criterion(*criteria[idx]) << '\n';
+                print_views(std::cout, queries.select_by_criterion(*criteria[idx]));
             } else if (action == 7) {
+                std::size_t idx = choose_criterion_index(criteria);
+                std::cout << "Найдено записей: " << queries.count_by_criterion(*criteria[idx]) << '\n';
+            } else if (action == 8) {
                 std::cout << "Общая выручка: " << queries.calculate_total_revenue()
                           << " | Средняя цена билета: " << queries.calculate_average_price() << '\n';
-            } else if (action == 8) {
+            } else if (action == 9) {
                 std::cout << "Введите N: ";
                 std::size_t n = 0;
                 std::cin >> n;
                 print_views(std::cout, queries.get_top_n_expensive(n));
-            } else if (action == 9) {
+            } else if (action == 10) {
                 std::size_t idx = choose_criterion_index(criteria);
                 std::size_t removed = commands.delete_by_criterion(*criteria[idx]);
                 std::cout << "Удалено билетов: " << removed << '\n';

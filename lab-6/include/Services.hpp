@@ -39,6 +39,7 @@ class TicketQueryService {
 public:
     explicit TicketQueryService(const AviationRepository& repo) noexcept;
 
+    TicketView find_by_id(int ticket_id) const;
     std::vector<TicketView> get_all() const;
     std::vector<TicketView> select_by_criterion(const ITicketCriterion& criterion) const;
     std::size_t count_by_criterion(const ITicketCriterion& criterion) const;

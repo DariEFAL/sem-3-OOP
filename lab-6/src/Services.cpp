@@ -69,6 +69,14 @@ TicketView TicketQueryService::build_view(const Ticket& ticket) const {
     };
 }
 
+TicketView TicketQueryService::find_by_id(int ticket_id) const {
+    const Ticket* ticket = repo_.find_ticket(ticket_id);
+    if (!ticket) {
+        throw std::out_of_range("Билет с таким ID не найден");
+    }
+    return build_view(*ticket);
+}
+
 std::vector<TicketView> TicketQueryService::get_all() const {
     std::vector<TicketView> result;
     result.reserve(repo_.tickets().size());

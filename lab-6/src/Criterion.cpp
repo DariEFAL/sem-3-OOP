@@ -1,4 +1,5 @@
 #include "Criterion.hpp"
+#include <sstream>
 #include <stdexcept>
 #include <utility>
 
@@ -25,7 +26,9 @@ MaxPriceCriterion::MaxPriceCriterion(double max_price) : max_price_(max_price) {
 }
 
 std::string MaxPriceCriterion::name() const {
-    return "По цене <= " + std::to_string(static_cast<int>(max_price_));
+    std::ostringstream oss;
+    oss << "По цене <= " << max_price_;
+    return oss.str();
 }
 
 bool MaxPriceCriterion::matches(const Ticket& ticket,
